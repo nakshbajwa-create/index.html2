@@ -1,6 +1,6 @@
 # index.html2
 My  website 
-<!DOCTYPE html>
+<!naksh TYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
