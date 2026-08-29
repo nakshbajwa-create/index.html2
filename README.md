@@ -1,523 +1,288 @@
-# index.html2
-My  website 
-<!naksh TYPE html>
+index_html
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Tic Tac Toe VS Computer</title>
+<title>Number Click Game</title>
 
 <style>
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
 }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #141e30, #243b55);
-  color: white;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
+    margin: 0;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-.game {
-  width: 94%;
-  max-width: 430px;
+.container {
+    width: 95%;
+    max-width: 500px;
+    text-align: center;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
 }
 
 h1 {
-  font-size: 38px;
-  margin: 10px 0;
+    margin-top: 0;
 }
 
-.subtitle {
-  opacity: 0.8;
-  margin-bottom: 20px;
+input {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    text-align: center;
+    margin: 10px 0;
 }
 
-.mode {
-  margin-bottom: 15px;
+button {
+    border: none;
+    border-radius: 14px;
+    padding: 15px 25px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 8px;
 }
 
-select {
-  padding: 10px 15px;
-  border-radius: 10px;
-  border: none;
-  font-size: 16px;
+.loginBtn {
+    background: #00e676;
 }
 
-#status {
-  font-size: 21px;
-  font-weight: bold;
-  margin: 15px;
+.clickBtn {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: #ff4081;
+    color: white;
+    font-size: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.clickBtn:active {
+    transform: scale(0.95);
+}
+
+.logoutBtn {
+    background: #ff5252;
+    color: white;
 }
 
 .score {
-  display: flex;
-  justify-content: space-around;
-  margin-bottom: 18px;
-  font-size: 18px;
+    font-size: 50px;
+    font-weight: bold;
+    margin: 20px;
 }
 
-.board {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+.hidden {
+    display: none;
 }
 
-.cell {
-  aspect-ratio: 1;
-  border: none;
-  border-radius: 18px;
-  background: white;
-  color: #222;
-  font-size: 55px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: transform 0.15s, background 0.2s;
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
 }
 
-.cell:active {
-  transform: scale(0.92);
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
 }
 
-.cell.x {
-  color: #1677ff;
+th {
+    color: #00e676;
 }
 
-.cell.o {
-  color: #ff3b6b;
-}
-
-.cell.win {
-  animation: win 0.6s infinite alternate;
-}
-
-@keyframes win {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.08);
-  }
-}
-
-button#restart {
-  margin-top: 25px;
-  padding: 14px 28px;
-  border: none;
-  border-radius: 30px;
-  background: white;
-  color: #243b55;
-  font-size: 17px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button#restart:active {
-  transform: scale(0.95);
-}
-
-.info {
-  margin-top: 18px;
-  font-size: 14px;
-  opacity: 0.7;
+.small {
+    opacity: 0.7;
+    font-size: 13px;
 }
 </style>
 </head>
 
 <body>
 
-<div class="game">
+<div class="container">
 
-  <h1>❌ Tic Tac Toe ⭕</h1>
+    <!-- LOGIN -->
+    <div id="loginScreen" class="card">
+        <h1>🎮 Click Game</h1>
 
-  <div class="subtitle">You vs Computer 🤖</div>
+        <p>Enter any 2-digit number</p>
 
-  <div class="mode">
-    <label>Difficulty: </label>
+        <input
+            id="numberInput"
+            type="number"
+            min="10"
+            max="99"
+            placeholder="10 - 99"
+        >
 
-    <select id="difficulty">
-      <option value="easy">Easy 😊</option>
-      <option value="medium">Medium 😎</option>
-      <option value="hard">Hard 🔥</option>
-    </select>
-  </div>
+        <button class="loginBtn" onclick="login()">
+            Login
+        </button>
 
-  <div id="status">Your Turn ❌</div>
+        <p class="small">
+            Your score is saved separately for your number.
+        </p>
+    </div>
 
-  <div class="score">
-    <div>👤 You: <span id="playerScore">0</span></div>
-    <div>🤖 Computer: <span id="computerScore">0</span></div>
-  </div>
 
-  <div class="board">
+    <!-- GAME -->
+    <div id="gameScreen" class="card hidden">
 
-    <button class="cell"></button>
-    <button class="cell"></button>
-    <button class="cell"></button>
+        <h1>🔥 Click Game</h1>
 
-    <button class="cell"></button>
-    <button class="cell"></button>
-    <button class="cell"></button>
+        <p>Player Number: <b id="playerNumber"></b></p>
 
-    <button class="cell"></button>
-    <button class="cell"></button>
-    <button class="cell"></button>
+        <div class="score" id="score">0</div>
 
-  </div>
+        <button class="clickBtn" onclick="addPoint()">
+            CLICK!
+        </button>
 
-  <button id="restart">🔄 New Game</button>
+        <br>
 
-  <div class="info">
-    You are ❌ • Computer is ⭕
-  </div>
+        <button class="logoutBtn" onclick="logout()">
+            Logout
+        </button>
+
+        <h2>🏆 Scoreboard</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Number</th>
+                    <th>Score</th>
+                </tr>
+            </thead>
+
+            <tbody id="scoreboard"></tbody>
+        </table>
+
+    </div>
 
 </div>
 
+
 <script>
 
-const cells = document.querySelectorAll(".cell");
-const statusText = document.getElementById("status");
-const restartButton = document.getElementById("restart");
-const difficulty = document.getElementById("difficulty");
+let currentNumber = null;
+let score = 0;
 
-let board = ["","","","","","","","",""];
 
-let gameActive = true;
+// LOGIN
+function login() {
 
-let playerScore = 0;
-let computerScore = 0;
+    let number = document.getElementById("numberInput").value;
 
-const winningPatterns = [
-  [0,1,2],
-  [3,4,5],
-  [6,7,8],
-  [0,3,6],
-  [1,4,7],
-  [2,5,8],
-  [0,4,8],
-  [2,4,6]
-];
+    number = Number(number);
 
-cells.forEach((cell, index) => {
-
-  cell.addEventListener("click", () => {
-
-    if (!gameActive || board[index] !== "") {
-      return;
+    if (!Number.isInteger(number) || number < 10 || number > 99) {
+        alert("Please enter a 2-digit number (10-99).");
+        return;
     }
 
-    playerMove(index);
+    currentNumber = number;
 
-  });
+    // Load old score
+    score = Number(localStorage.getItem("player_" + number)) || 0;
 
-});
+    document.getElementById("loginScreen").classList.add("hidden");
+    document.getElementById("gameScreen").classList.remove("hidden");
 
+    document.getElementById("playerNumber").textContent = number;
 
-function playerMove(index) {
-
-  board[index] = "X";
-
-  cells[index].textContent = "X";
-  cells[index].classList.add("x");
-
-  let result = checkGame();
-
-  if (result) {
-    finishGame(result);
-    return;
-  }
-
-  statusText.textContent = "Computer is thinking 🤖...";
-
-  gameActive = false;
-
-  setTimeout(computerMove, 500);
-
+    updateScore();
+    updateScoreboard();
 }
 
 
-function computerMove() {
+// ADD POINT
+function addPoint() {
 
-  if (!gameActive && board.includes("")) {
+    score++;
 
-    let move;
+    // Save score for this number
+    localStorage.setItem("player_" + currentNumber, score);
 
-    const level = difficulty.value;
-
-    if (level === "easy") {
-
-      move = randomMove();
-
-    }
-
-    else if (level === "medium") {
-
-      if (Math.random() < 0.5) {
-        move = bestMove();
-      } else {
-        move = randomMove();
-      }
-
-    }
-
-    else {
-
-      move = bestMove();
-
-    }
-
-    board[move] = "O";
-
-    cells[move].textContent = "O";
-    cells[move].classList.add("o");
-
-    let result = checkGame();
-
-    if (result) {
-
-      finishGame(result);
-
-    } else {
-
-      gameActive = true;
-      statusText.textContent = "Your Turn ❌";
-
-    }
-
-  }
-
+    updateScore();
+    updateScoreboard();
 }
 
 
-function randomMove() {
+// UPDATE SCORE
+function updateScore() {
 
-  const empty = [];
-
-  board.forEach((value, index) => {
-
-    if (value === "") {
-      empty.push(index);
-    }
-
-  });
-
-  return empty[Math.floor(Math.random() * empty.length)];
-
+    document.getElementById("score").textContent = score;
 }
 
 
-function bestMove() {
+// SCOREBOARD
+function updateScoreboard() {
 
-  let bestScore = -Infinity;
-  let move;
+    let scoreboard = document.getElementById("scoreboard");
 
-  for (let i = 0; i < 9; i++) {
+    scoreboard.innerHTML = "";
 
-    if (board[i] === "") {
+    let players = [];
 
-      board[i] = "O";
+    for (let i = 10; i <= 99; i++) {
 
-      let score = minimax(board, 0, false);
+        let savedScore = localStorage.getItem("player_" + i);
 
-      board[i] = "";
+        if (savedScore !== null) {
 
-      if (score > bestScore) {
+            players.push({
+                number: i,
+                score: Number(savedScore)
+            });
 
-        bestScore = score;
-        move = i;
-
-      }
-
+        }
     }
 
-  }
+    // Highest score first
+    players.sort((a, b) => b.score - a.score);
 
-  return move;
+    players.forEach(player => {
 
+        let row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${player.number}</td>
+            <td>${player.score}</td>
+        `;
+
+        scoreboard.appendChild(row);
+    });
 }
 
 
-function minimax(newBoard, depth, isMaximizing) {
+// LOGOUT
+function logout() {
 
-  let result = checkGame();
+    currentNumber = null;
+    score = 0;
 
-  if (result === "O") {
-    return 10 - depth;
-  }
+    document.getElementById("gameScreen").classList.add("hidden");
+    document.getElementById("loginScreen").classList.remove("hidden");
 
-  if (result === "X") {
-    return depth - 10;
-  }
-
-  if (result === "draw") {
-    return 0;
-  }
-
-
-  if (isMaximizing) {
-
-    let bestScore = -Infinity;
-
-    for (let i = 0; i < 9; i++) {
-
-      if (newBoard[i] === "") {
-
-        newBoard[i] = "O";
-
-        let score = minimax(newBoard, depth + 1, false);
-
-        newBoard[i] = "";
-
-        bestScore = Math.max(bestScore, score);
-
-      }
-
-    }
-
-    return bestScore;
-
-  }
-
-  else {
-
-    let bestScore = Infinity;
-
-    for (let i = 0; i < 9; i++) {
-
-      if (newBoard[i] === "") {
-
-        newBoard[i] = "X";
-
-        let score = minimax(newBoard, depth + 1, true);
-
-        newBoard[i] = "";
-
-        bestScore = Math.min(bestScore, score);
-
-      }
-
-    }
-
-    return bestScore;
-
-  }
-
-}
-
-
-function checkGame() {
-
-  for (let pattern of winningPatterns) {
-
-    const [a,b,c] = pattern;
-
-    if (
-      board[a] &&
-      board[a] === board[b] &&
-      board[a] === board[c]
-    ) {
-
-      return board[a];
-
-    }
-
-  }
-
-  if (!board.includes("")) {
-    return "draw";
-  }
-
-  return null;
-
-}
-
-
-function finishGame(result) {
-
-  gameActive = false;
-
-  if (result === "X") {
-
-    playerScore++;
-
-    document.getElementById("playerScore").textContent = playerScore;
-
-    statusText.textContent = "🎉 YOU WIN!";
-
-  }
-
-  else if (result === "O") {
-
-    computerScore++;
-
-    document.getElementById("computerScore").textContent = computerScore;
-
-    statusText.textContent = "🤖 COMPUTER WINS!";
-
-  }
-
-  else {
-
-    statusText.textContent = "🤝 DRAW!";
-
-  }
-
-  highlightWinner();
-
-}
-
-
-function highlightWinner() {
-
-  for (let pattern of winningPatterns) {
-
-    const [a,b,c] = pattern;
-
-    if (
-      board[a] &&
-      board[a] === board[b] &&
-      board[a] === board[c]
-    ) {
-
-      cells[a].classList.add("win");
-      cells[b].classList.add("win");
-      cells[c].classList.add("win");
-
-    }
-
-  }
-
-}
-
-
-restartButton.addEventListener("click", newGame);
-
-
-function newGame() {
-
-  board = ["","","","","","","","",""];
-
-  gameActive = true;
-
-  statusText.textContent = "Your Turn ❌";
-
-  cells.forEach(cell => {
-
-    cell.textContent = "";
-
-    cell.classList.remove("x");
-    cell.classList.remove("o");
-    cell.classList.remove("win");
-
-  });
-
+    document.getElementById("numberInput").value = "";
 }
 
 </script>
